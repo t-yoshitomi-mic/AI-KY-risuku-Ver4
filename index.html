@@ -662,7 +662,7 @@
         </div>
         <div class="form-group">
           <label>指差し呼称</label>
-          <input type="text" id="pointingCall" placeholder="例: 足元ヨシ！" oninput="handleInputChange()">
+        <input type="text" id="pointingCall" autocomplete="off" placeholder="例: 足元ヨシ！" oninput="handleInputChange()">
         </div>
       </div>
       <div class="form-group" style="margin-bottom:0;">
@@ -873,6 +873,12 @@ const pendingDeletions = new Set();
 let db = null;
 let currentSigKey = null;
 const signatures = {};
+function sanitizePointingCall(val) {
+  const s = String(val ?? "").trim();
+  if (!s) return "";
+  if (/^(https?:\/\/|www\.)/i.test(s)) return "";
+  return s;
+}
 
 function normalizeDateStr(str) {
   if (!str) return "";
@@ -2597,7 +2603,7 @@ function applyDataToForm(data) {
   document.getElementById("todayWorkContent").value = data.todayWorkContent || data.本日の作業内容 || "";
   document.getElementById("todayMachineryContent").value = data.todayMachineryContent || data.使用する機械等 || "";
   document.getElementById("targetGoal").value = data.targetGoal || data.行動目標 || "";
-  document.getElementById("pointingCall").value = data.pointingCall || data.指差し呼称 || "";
+  document.getElementById("pointingCall").value = sanitizePointingCall(data.pointingCall || data.指差し呼称 || "");
   document.getElementById("safetyInstruction").value = data.safetyInstruction || data.安全指示事項 || "";
 
   document.getElementById("riskTbody").innerHTML = "";
